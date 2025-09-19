@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeoTex Intro</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        crossorigin="anonymous" />
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
+</head>
+
+<body class="d-flex flex-column min-vh-100" id="page">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-danger-subtle">
+        <div class="container py-3 d-flex justify-content-between align-items-center">
+            <h1 class="m-0">
+                <span class="shiny-text">Neo</span>Tex
+            </h1>
+
+        </div>
+    </nav>
+
+    <style>
+        /* Shiny gradient effect */
+        .shiny-text {
+            background: linear-gradient(90deg, #5fbcff, #d007ef, #0989ea);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+            font-weight: bold;
+        }
+
+        @keyframes shine {
+            0% {
+                background-position: 0% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+    </style>
+
+    <main class="container mt-4 flex-grow-1">
+        <div class="row">
+            <!-- Left panel -->
+            <div class="col-md-6 text-black mt-8">
+                <div class="card bg-info-subtle m-lg-5" style="width: 500px">
+                    <p class="lead my-4 text-center">
+                        Make your text shine✨
+                    </p>
+                </div>
+
+
+                <!-- Login/Signup buttons -->
+                <div class="card bg-info-subtle m-lg-5" style="width: 500px">
+                    <div class="card-body">
+                        <button class="btn btn-info" style="width: 200px" onclick="loginPage()">Login</button>
+                        <button class="btn btn-info float-end" style="width: 200px"
+                            onclick="signupPage()">signup</button>
+                    </div>
+                </div>
+
+
+                <!-- Signup Form -->
+                <div id="signupDiv" class="card bg-info-subtle m-lg-5" style="width: 500px;">
+                    <div class="card-header">
+                        <h2 class="card-title">Signup</h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="signup_form">
+                            <label class="form-label">Name</label>
+                            <input type="text" name="name" class="form-control mb-2" required />
+
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email" class="form-control mb-2" required />
+
+                            <label class="form-label">Password</label>
+                            <input type="password" name="password" class="form-control mb-3" required />
+
+                            <button type="submit" class="btn btn-info form-control">Signup</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Login Form -->
+                <div id="loginDiv" class="card bg-info-subtle mb-4 mx-auto collapse" style="width: 500px;">
+                    <div class="card-header">
+                        <h2 class="card-title">Login</h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="login_form">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email" class="form-control mb-2" required />
+
+                            <label class="form-label">Password</label>
+                            <input type="password" name="password" class="form-control mb-3" required />
+
+                            <button type="submit" class="btn btn-info form-control mb-2">Login</button>
+                            <div class="text-center">
+                                <a href="#" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal">Forgot
+                                    password?</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right panel -->
+            <div class="col-md-6 d-none d-md-block text-center">
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-labelledby="forgotPasswordModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-danger-subtle">
+                    <h5 class="modal-title" id="forgotPasswordModalLabel">Reset Your Password</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body bg-info-subtle">
+                    <form id="forgotpassword_form">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="forgetEmail" class="form-control mb-3" required />
+                        <button type="submit" class="btn btn-info form-control">Send Reset Link</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-danger-subtle py-4 text-center">
+        <small class="text-muted">© 2025 NeoTex</small>
+    </footer>
+
+    <!-- Axios + Custom Script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.6.0/axios.min.js"></script>
+    <script src="/js/intro.js"></script>
+</body>
+
+</html>

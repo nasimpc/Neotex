@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NeoTex Main</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous" />
+</head>
+
+<body class="bg-light" id="main-body">
+    <nav class="navbar navbar-expand-lg bg-danger-subtle">
+        <div class="container py-3 d-flex justify-content-between align-items-center">
+            <h1 class="m-0">
+                <span class="shiny-text">Neo</span>Tex
+            </h1>
+            <button id="logoutBtn" class="btn btn-outline-danger">Logout</button>
+        </div>
+    </nav>
+
+    <style>
+        /* Shiny gradient effect */
+        .shiny-text {
+            background: linear-gradient(90deg, #5fbcff, #d007ef, #0989ea);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+            font-weight: bold;
+        }
+
+        @keyframes shine {
+            0% {
+                background-position: 0% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+    </style>
+
+    <!-- Form Card -->
+    <div class="container mt-5">
+        <div class="card bg-info-subtle mb-4 mx-auto" style="max-width: 600px;">
+
+            <div class="card-body">
+                <h2 class="card-title">Sentiment (Haskell)</h2>
+                <form id="sentiment_form">
+                    <div class="mb-3">
+                        <label for="text" class="form-label">Enter your text:</label>
+                        <input id="sentiment_text" name="text" type="text" class="form-control" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send</button>
+                </form>
+            </div>
+        </div>
+
+
+        <div class="card bg-info-subtle mx-auto" style="max-width: 600px;">
+
+            <div class="card-body">
+                <h2 class="card-title">Emojify (PyTorch)</h2>
+                <form id="neotex_form">
+                    <div class="mb-3">
+                        <label for="text" class="form-label">Enter your text:</label>
+                        <input id="text" name="text" type="text" class="form-control" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="history" class="d-flex flex-column align-items-center mt-2"></div>
+
+    </div>
+
+    <!-- Axios & Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.6.0/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
+        crossorigin="anonymous"></script>
+
+    <!-- Main JS -->
+    <script src="/js/main.js"></script>
+</body>
+
+</html>

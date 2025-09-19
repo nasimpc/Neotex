@@ -1,0 +1,113 @@
+
+services:
+  # Caddy reverse proxy
+  reverse_proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80" # Map host port 3000 to Caddy's port 80
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile # Mount Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - main
+      - password_restore_service
+
+  # The Node.js application service
+  main:
+    build:
+      context: ./main
+      dockerfile: Dockerfile
+    # Use an env_file to load environment variables
+    # Make sure to create/update your .env file
+    env_file:
+      - .env
+    environment:
+      - PORT=3000
+      - EMOJI_SERVICE_URL=http://emoji_service:3001
+      - SENTIMENT_SERVICE_URL=http://sentiment_service:8080
+    # Wait for the db and other services to be healthy/started before starting
+    depends_on:
+      db:
+        condition: service_healthy
+      emoji_service:
+        condition: service_started
+      password_restore_service:
+        condition: service_started
+      sentiment_service:
+        condition: service_started
+
+  # The Python application service
+  emoji_service:
+    build:
+      context: ./emoji_service
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    # The command to run uvicorn and bind to all network interfaces
+    command: uvicorn app:app --host 0.0.0.0 --port 3001
+    depends_on:
+      - mailhog
+
+  # The Haskell application service
+  password_restore_service:
+    build:
+      context: ./password_restore_service
+      dockerfile: Dockerfile
+    environment:
+      - DATABASE_URL=postgres://${DATABASE_USERNAME}:${DATABASE_PASSWORD}@db:5432/${DATABASE_NAME}
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY}
+      - SMTP_HOST=mailhog
+      - SMTP_PORT=${SMTP_PORT}
+      - SMTP_USERNAME=${SMTP_USERNAME}
+      - SMTP_PASSWORD=${SMTP_PASSWORD}
+      - APP_DOMAIN=${APP_DOMAIN}
+      - RESET_LINK_PATH=${RESET_LINK_PATH}
+    depends_on:
+      db:
+        condition: service_healthy
+      mailhog:
+        condition: service_started
+
+  # Sentiment analysis service (Haskell)
+  sentiment_service:
+    image: mickeyredecker/hasktorch-sentiment:latest
+    # It listens on port 8080 inside the Docker network
+
+  # The PostgreSQL database service
+  db:
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: ${DATABASE_NAME}
+      POSTGRES_USER: ${DATABASE_USERNAME}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DATABASE_USERNAME} -d ${DATABASE_NAME} -h localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    ports:
+      - "5432:5432"
+
+  # MailHog service for email testing
+  mailhog:
+    image: mailhog/mailhog:latest
+    restart: unless-stopped
+    ports:
+      - "1025:1025" # SMTP port
+      - "8025:8025" # Web UI port
+  
+  adminer:
+    image: adminer:latest
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+
+volumes:
+  postgres_data:
+  caddy_data:
+  caddy_config:

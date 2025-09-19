@@ -1,0 +1,47 @@
+name:                haskell-server
+version:             0.1.0.0
+github:              "githubuser/haskell-server"
+license:             BSD3
+author:              "Nasim, Mukhiddin, Mickey"
+maintainer:          "example@example.com"
+copyright:           "2024 Nasim, Mukhiddin, Mickey"
+
+description:         A simple Haskell REST API for the NeoTex project.
+
+dependencies:
+- base >= 4.7 && < 5
+- scotty
+- aeson
+- postgresql-simple
+- text
+- bytestring
+- bcrypt
+- time
+- unordered-containers
+- containers
+- mime-mail
+- smtp-mail
+- network-simple
+- jwt
+- mtl
+- http-types
+
+ghc-options:
+- -Wall
+- -Wcompat
+- -Widentities
+- -Wincomplete-record-updates
+- -Wincomplete-uni-patterns
+- -Wmissing-export-lists
+- -Wmissing-home-modules
+- -Wpartial-fields
+- -Wredundant-constraints
+
+executables:
+  haskell-server-exe:
+    main:                Server.hs
+    source-dirs:         .
+    ghc-options:
+    - -threaded
+    - -rtsopts
+    - -with-rtsopts=-N

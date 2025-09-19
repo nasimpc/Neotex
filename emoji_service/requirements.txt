@@ -1,0 +1,4 @@
+fastapi
+pydantic
+transformers>=4.39,<5
+uvicorn[standard]

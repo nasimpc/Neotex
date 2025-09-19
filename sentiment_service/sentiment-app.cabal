@@ -1,0 +1,30 @@
+cabal-version:       >=1.10
+name:                sentiment-app
+version:             0.1.0.0
+build-type:          Simple
+
+executable sentiment-app
+  main-is:             Main.hs
+  other-modules:
+    Sentiment.API
+    Sentiment.Data
+    Sentiment.Model
+    Sentiment.Server
+    Sentiment.Storage
+  hs-source-dirs:      app, src
+  build-depends:       base >=4.7 && <5
+    , aeson
+    , text
+    , directory
+    , filepath
+    , containers
+    , mtl
+    , bytestring
+    , random
+    , servant
+    , servant-server
+    , warp
+    , wai
+    , hasktorch
+
+  default-language:    Haskell2010

@@ -1,0 +1,25 @@
+:80 {
+	# Enable access logging
+	log
+ 
+	# Route emojify requests to the Python service
+	#handle_path /text/emojify {
+	#	reverse_proxy py-server:3001
+	#}
+ 
+ 
+	# Route password reset requests to the Haskell service
+	handle_path /password/* {
+		reverse_proxy password_restore_service:3002
+	}
+
+	# Route sentiment requests to the sentiment service
+	#handle_path /sentiment/* {
+	#	reverse_proxy sentiment_service:8080
+	#}
+
+	# Handle all other requests (UI, user auth) with the Node.js service
+	handle {
+		reverse_proxy main:3000
+	}
+}

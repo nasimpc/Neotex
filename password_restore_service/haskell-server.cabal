@@ -1,0 +1,46 @@
+cabal-version: 1.12
+
+-- This file has been generated from package.yaml by hpack version 0.37.0.
+--
+-- see: https://github.com/sol/hpack
+
+name:           haskell-server
+version:        0.1.0.0
+description:    A simple Haskell REST API for the NeoTex project.
+homepage:       https://github.com/githubuser/haskell-server#readme
+bug-reports:    https://github.com/githubuser/haskell-server/issues
+author:         Nasim, Mukhiddin, Mickey
+maintainer:     example@example.com
+copyright:      2024 Nasim, Mukhiddin, Mickey
+license:        BSD3
+build-type:     Simple
+
+source-repository head
+  type: git
+  location: https://github.com/githubuser/haskell-server
+
+executable haskell-server-exe
+  main-is: Server.hs
+  other-modules:
+      Paths_haskell_server
+  hs-source-dirs:
+      ./
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      aeson
+    , base >=4.7 && <5
+    , bcrypt
+    , bytestring
+    , containers
+    , http-types
+    , jwt
+    , mime-mail
+    , mtl
+    , network-simple
+    , postgresql-simple
+    , scotty
+    , smtp-mail
+    , text
+    , time
+    , unordered-containers
+  default-language: Haskell2010
