@@ -1,11 +1,16 @@
-# NeoTex
+# NeoTex (Make your text shine✨)
 
-* Make your text shine✨. 
-* Application stack (Haskell, Java Script, Python, and PostgreSQL).
+  The main idea of this project is to create a web-based application that allows the user to access various NLP utilities. As an example of what could be integrated, the project contains an emojify functionality that adds matching emojis to a text. The project also contains a sentiment analysis tool, which can analyze arbitrary sentences and predict whether their sentiment is positive or negative. 
+
+Usually, such applications will be completely implemented using imperative programming languages like JavaScript and Python. But in Neotex, the idea was to implement part of the project in a programming paradigm and part in another. Also, implementing neural networks for NLP tasks in both paradigms. 
+
+The frontend and backend contain an account management system with a functionality to restore a lost password via email. This service has been implemented in Haskell. Furthermore, the sentiment analysis tool is a microservice built completely in Haskell, including defining and training the deep neural network at its core. While the neural network for emojify functionality is implemented using PyTorch, and the other part of the application is implemented in JavaScript. 
+
+Application stack (Haskell, Java Script, Python, and PostgreSQL).
 
 ## Getting Started
 
-This project uses Docker and Docker Compose to manage all services and the entire application. Ensure you have Docker and Docker Compose installed on your machine.    
+This project uses Docker and Docker Compose. Ensure you have Docker and Docker Compose installed on your machine.    
 
 1. Clone the repository.
 
